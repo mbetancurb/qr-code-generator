@@ -16,15 +16,40 @@ const languageClass = (language: Locale) =>
 <header class="site-header">
 	<div class="page-container header-inner">
 		<a href={locale === "es" ? "/es/" : "/"} class="brand" aria-label={t.header.home}>
-			<span class="brand-mark"><Icon name="qr" /></span>
+			<span class="brand-mark">
+				<Icon name="qr" />
+			</span>
 			<span>QRGenerator</span>
 		</a>
 		<div class="header-actions">
 			<div class="language-switcher" role="group" aria-label={t.header.language}>
-				<a data-language-link href={localePath.en} class={languageClass("en")} lang="en" aria-current={locale === "en" ? "page" : undefined}>EN</a>
-				<a data-language-link href={localePath.es} class={languageClass("es")} lang="es" aria-current={locale === "es" ? "page" : undefined}>ES</a>
+				<a
+					data-language-link
+					href={localePath.en}
+					class={languageClass("en")}
+					lang="en"
+					aria-current={locale === "en" ? "page" : undefined}
+				>
+					EN
+				</a>
+				<a
+					data-language-link
+					href={localePath.es}
+					class={languageClass("es")}
+					lang="es"
+					aria-current={locale === "es" ? "page" : undefined}
+				>
+					ES
+				</a>
 			</div>
-			<button data-theme-toggle type="button" aria-label={t.header.switchToDark} data-dark-label={t.header.switchToDark} data-light-label={t.header.switchToLight} class="icon-button">
+			<button
+				data-theme-toggle
+				type="button"
+				aria-label={t.header.switchToDark}
+				data-dark-label={t.header.switchToDark}
+				data-light-label={t.header.switchToLight}
+				class="icon-button"
+			>
 				<Icon name="moon" class="theme-moon" />
 				<Icon name="sun" class="theme-sun hidden" />
 			</button>

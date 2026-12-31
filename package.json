@@ -16,24 +16,24 @@
 		"check": "pnpm format:check && pnpm lint && pnpm test:coverage && pnpm build"
 	},
 	"dependencies": {
-		"@fontsource-variable/geist": "^5.2.9",
+		"@fontsource-variable/geist": "^6.0.2",
 		"@phosphor-icons/web": "^2.1.2",
-		"@tailwindcss/vite": "^4.3.1",
+		"@tailwindcss/vite": "^4.3.5",
 		"qrcode": "^1.5.4",
-		"tailwindcss": "^4.3.1"
+		"tailwindcss": "^4.3.5"
 	},
 	"devDependencies": {
-		"@astrojs/check": "^0.9.9",
-		"@testing-library/jest-dom": "^6.9.1",
+		"@astrojs/check": "^0.9.12",
+		"@testing-library/jest-dom": "^8.0.0",
 		"@types/qrcode": "^1.5.6",
-		"@vitest/coverage-v8": "^4.1.9",
-		"astro": "^6.4.8",
-		"jsdom": "^29.1.1",
-		"oxfmt": "^0.55.0",
-		"oxlint": "^1.70.0",
+		"@vitest/coverage-v8": "^5.1.2",
+		"astro": "^7.5.5",
+		"jsdom": "^31.3.0",
+		"oxfmt": "^0.85.0",
+		"oxlint": "^1.100.0",
 		"typescript": "~6.0.3",
-		"vite": "^7.3.5",
-		"vitest": "^4.1.9"
+		"vite": "^8.4.6",
+		"vitest": "^5.1.2"
 	},
-	"packageManager": "pnpm@11.8.0"
+	"packageManager": "pnpm@11.29.1"
 }

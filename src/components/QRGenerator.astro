@@ -2,7 +2,9 @@
 import type { Translation } from "../i18n/types";
 import Icon from "./Icon.astro";
 
-interface Props { t: Translation }
+interface Props {
+	t: Translation;
+}
 const { t } = Astro.props;
 ---
 
@@ -17,8 +19,13 @@ const { t } = Astro.props;
 		<div class="workspace-grid">
 			<div class="content-panel panel">
 				<div class="panel-heading">
-					<span class="section-icon"><Icon name="link" /></span>
-					<div><h2>{t.generator.content}</h2><p>{t.generator.contentHint}</p></div>
+					<span class="section-icon">
+						<Icon name="link" />
+					</span>
+					<div>
+						<h2>{t.generator.content}</h2>
+						<p>{t.generator.contentHint}</p>
+					</div>
 				</div>
 				<label for="text">{t.generator.textOrUrl}</label>
 				<textarea id="text" data-qr-text rows="5" placeholder={t.generator.placeholder}></textarea>
@@ -26,26 +33,56 @@ const { t } = Astro.props;
 
 			<div class="preview-column">
 				<div class="preview-panel panel">
-					<div class="preview-heading"><h2>{t.generator.preview}</h2><span class="live-indicator">{t.generator.livePreview}</span></div>
+					<div class="preview-heading">
+						<h2>{t.generator.preview}</h2>
+						<span class="live-indicator">{t.generator.livePreview}</span>
+					</div>
 					<div class="preview-stage">
 						<canvas data-qr-canvas role="img" aria-label={t.generator.previewLabel} hidden></canvas>
 						<div data-empty-preview class="empty-preview">
-							<span class="empty-preview-icon"><Icon name="qr" /></span>
+							<span class="empty-preview-icon">
+								<Icon name="qr" />
+							</span>
 							<span>{t.generator.emptyPreview}</span>
 						</div>
 					</div>
-					<p data-qr-status class="sr-only" role="status" aria-live="polite" data-empty={t.generator.emptyPreview} data-ready={t.generator.previewReady}>{t.generator.emptyPreview}</p>
-					<p data-qr-error role="alert" class="error-message" hidden>{t.generator.generationError}</p>
+					<p
+						data-qr-status
+						class="sr-only"
+						role="status"
+						aria-live="polite"
+						data-empty={t.generator.emptyPreview}
+						data-ready={t.generator.previewReady}
+					>
+						{t.generator.emptyPreview}
+					</p>
+					<p data-qr-error role="alert" class="error-message" hidden>
+						{t.generator.generationError}
+					</p>
 					<div data-downloads class="download-actions" hidden>
-						<button data-download="png" type="button" class="button button-primary"><Icon name="download" />{t.generator.downloadPng}</button>
-						<button data-download="svg" type="button" class="button button-secondary"><Icon name="download" />{t.generator.downloadSvg}</button>
+						<button data-download="png" type="button" class="button button-primary">
+							<Icon name="download" />
+							{t.generator.downloadPng}
+						</button>
+						<button data-download="svg" type="button" class="button button-secondary">
+							<Icon name="download" />
+							{t.generator.downloadSvg}
+						</button>
 					</div>
 				</div>
 			</div>
 
 			<details data-customization class="customization-panel panel">
 				<summary>
-					<span><span class="section-icon"><Icon name="palette" /></span><span><strong>{t.generator.customize}</strong><small>{t.generator.customizeHint}</small></span></span>
+					<span>
+						<span class="section-icon">
+							<Icon name="palette" />
+						</span>
+						<span>
+							<strong>{t.generator.customize}</strong>
+							<small>{t.generator.customizeHint}</small>
+						</span>
+					</span>
 					<Icon name="chevron" class="disclosure-icon" />
 				</summary>
 				<div class="customization-content">
@@ -53,7 +90,9 @@ const { t } = Astro.props;
 						<label for="qr-size">{t.generator.size}</label>
 						<select id="qr-size" data-qr-size>
 							<option value="small">{t.generator.sizeSmall}</option>
-							<option value="medium" selected>{t.generator.sizeMedium}</option>
+							<option value="medium" selected>
+								{t.generator.sizeMedium}
+							</option>
 							<option value="large">{t.generator.sizeLarge}</option>
 							<option value="xlarge">{t.generator.sizeXlarge}</option>
 						</select>
@@ -62,8 +101,24 @@ const { t } = Astro.props;
 					<fieldset class="control-group">
 						<legend>{t.generator.pattern}</legend>
 						<div class="segmented-control">
-							<button data-module-style="square" type="button" aria-pressed="true" class="qr-pattern is-selected"><span aria-hidden="true" class="pattern-square"></span>{t.generator.patternSquare}</button>
-							<button data-module-style="dots" type="button" aria-pressed="false" class="qr-pattern"><span aria-hidden="true" class="pattern-dots"></span>{t.generator.patternDots}</button>
+							<button
+								data-module-style="square"
+								type="button"
+								aria-pressed="true"
+								class="qr-pattern is-selected"
+							>
+								<span aria-hidden="true" class="pattern-square"></span>
+								{t.generator.patternSquare}
+							</button>
+							<button
+								data-module-style="dots"
+								type="button"
+								aria-pressed="false"
+								class="qr-pattern"
+							>
+								<span aria-hidden="true" class="pattern-dots"></span>
+								{t.generator.patternDots}
+							</button>
 						</div>
 					</fieldset>
 
@@ -72,51 +127,159 @@ const { t } = Astro.props;
 						<div class="color-grid">
 							<div class="color-control">
 								<label for="foreground">{t.generator.foreground}</label>
-								<div class="color-input-row"><input id="foreground" data-color-picker="foreground" aria-label={t.generator.foreground} type="color" value="#000000" /><input data-color-text="foreground" type="text" aria-label={t.generator.foregroundHex} spellcheck="false" value="#000000" /></div>
+								<div class="color-input-row">
+									<input
+										id="foreground"
+										data-color-picker="foreground"
+										aria-label={t.generator.foreground}
+										type="color"
+										value="#000000"
+									/>
+									<input
+										data-color-text="foreground"
+										type="text"
+										aria-label={t.generator.foregroundHex}
+										spellcheck="false"
+										value="#000000"
+									/>
+								</div>
 							</div>
 							<div class="color-control">
 								<label for="background">{t.generator.background}</label>
-								<div class="color-input-row"><input id="background" data-color-picker="background" aria-label={t.generator.background} type="color" value="#ffffff" /><input data-color-text="background" type="text" aria-label={t.generator.backgroundHex} spellcheck="false" value="#ffffff" /></div>
+								<div class="color-input-row">
+									<input
+										id="background"
+										data-color-picker="background"
+										aria-label={t.generator.background}
+										type="color"
+										value="#ffffff"
+									/>
+									<input
+										data-color-text="background"
+										type="text"
+										aria-label={t.generator.backgroundHex}
+										spellcheck="false"
+										value="#ffffff"
+									/>
+								</div>
 							</div>
 						</div>
 					</fieldset>
 
 					<div class="control-group image-control">
 						<label for="qr-image">{t.generator.image}</label>
-						<p id="qr-image-hint" class="control-hint">{t.generator.imageHint}</p>
-						<label class="image-picker-button" data-image-select data-add={t.generator.selectImage} data-replace={t.generator.replaceImage}>
+						<p id="qr-image-hint" class="control-hint">
+							{t.generator.imageHint}
+						</p>
+						<label
+							class="image-picker-button"
+							data-image-select
+							data-add={t.generator.selectImage}
+							data-replace={t.generator.replaceImage}
+						>
 							<Icon name="image" />
 							<span>{t.generator.selectImage}</span>
-							<input id="qr-image" data-qr-image class="sr-only" type="file" accept="image/png,image/jpeg,image/webp" aria-describedby="qr-image-hint qr-image-error" />
+							<input
+								id="qr-image"
+								data-qr-image
+								class="sr-only"
+								type="file"
+								accept="image/png,image/jpeg,image/webp"
+								aria-describedby="qr-image-hint qr-image-error"
+							/>
 						</label>
 						<div data-image-selection class="image-selection" hidden>
 							<img data-image-thumbnail alt="" />
 							<span data-image-name></span>
-							<button data-image-remove type="button" class="image-remove"><Icon name="remove" />{t.generator.removeImage}</button>
+							<button data-image-remove type="button" class="image-remove">
+								<Icon name="remove" />
+								{t.generator.removeImage}
+							</button>
 						</div>
 						<div data-image-controls class="image-controls" hidden>
 							<div class="range-control">
-								<div><label for="qr-image-size">{t.generator.imageSize}</label><output data-image-size-output for="qr-image-size">20%</output></div>
-								<input id="qr-image-size" data-image-size type="range" min="10" max="30" step="1" value="20" />
+								<div>
+									<label for="qr-image-size">{t.generator.imageSize}</label>
+									<output data-image-size-output for="qr-image-size">
+										20%
+									</output>
+								</div>
+								<input
+									id="qr-image-size"
+									data-image-size
+									type="range"
+									min="10"
+									max="30"
+									step="1"
+									value="20"
+								/>
 							</div>
 							<div class="range-control">
-								<div><label for="qr-image-radius">{t.generator.imageRadius}</label><output data-image-radius-output for="qr-image-radius">0%</output></div>
-								<input id="qr-image-radius" data-image-radius type="range" min="0" max="50" step="1" value="0" />
+								<div>
+									<label for="qr-image-radius">{t.generator.imageRadius}</label>
+									<output data-image-radius-output for="qr-image-radius">
+										0%
+									</output>
+								</div>
+								<input
+									id="qr-image-radius"
+									data-image-radius
+									type="range"
+									min="0"
+									max="50"
+									step="1"
+									value="0"
+								/>
 							</div>
-							<label class="checkbox-control"><input data-image-background type="checkbox" /><span>{t.generator.imageBackground}</span></label>
+							<label class="checkbox-control">
+								<input data-image-background type="checkbox" />
+								<span>{t.generator.imageBackground}</span>
+							</label>
 							<div data-image-background-controls class="color-control" hidden>
 								<label for="image-background">{t.generator.imageBackgroundColor}</label>
-								<div class="color-input-row"><input id="image-background" data-image-background-picker aria-label={t.generator.imageBackgroundColor} type="color" value="#ffffff" /><input data-image-background-text type="text" aria-label={t.generator.imageBackgroundHex} spellcheck="false" value="#ffffff" /></div>
+								<div class="color-input-row">
+									<input
+										id="image-background"
+										data-image-background-picker
+										aria-label={t.generator.imageBackgroundColor}
+										type="color"
+										value="#ffffff"
+									/>
+									<input
+										data-image-background-text
+										type="text"
+										aria-label={t.generator.imageBackgroundHex}
+										spellcheck="false"
+										value="#ffffff"
+									/>
+								</div>
 							</div>
 						</div>
-						<p id="qr-image-error" data-image-error role="alert" class="error-message image-error" data-type={t.generator.imageTypeError} data-size={t.generator.imageSizeError} data-decode={t.generator.imageDecodeError} hidden></p>
+						<p
+							id="qr-image-error"
+							data-image-error
+							role="alert"
+							class="error-message image-error"
+							data-type={t.generator.imageTypeError}
+							data-size={t.generator.imageSizeError}
+							data-decode={t.generator.imageDecodeError}
+							hidden
+						></p>
 					</div>
 				</div>
 			</details>
 		</div>
 
 		<ul class="trust-strip" aria-label={t.trust.label}>
-			{t.trust.items.map((item) => <li><Icon name={item.icon} /><span><strong>{item.title}</strong><small>{item.description}</small></span></li>)}
+			{t.trust.items.map((item) => (
+				<li>
+					<Icon name={item.icon} />
+					<span>
+						<strong>{item.title}</strong>
+						<small>{item.description}</small>
+					</span>
+				</li>
+			))}
 		</ul>
 	</div>
 </section>
