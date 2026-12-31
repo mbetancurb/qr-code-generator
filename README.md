@@ -35,7 +35,7 @@ A fast, private QR code generator built with Astro and TypeScript. Create and cu
 
 ### Prerequisites
 
-- Node.js 22
+- Node.js 22.23.4 or newer in the 22.x series
 - pnpm 11 (the exact package manager version is declared in `package.json`)
 
 ### Local Development

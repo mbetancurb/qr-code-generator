@@ -40,8 +40,18 @@ const structuredData = {
 			offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
 			featureList:
 				locale === "es"
-					? ["Generación local de códigos QR en el navegador", "Colores y tamaños personalizados", "Patrones de cuadrados y puntos", "Descargas en PNG y SVG"]
-					: ["Local browser-based QR code generation", "Custom colors and sizes", "Square and dot patterns", "PNG and SVG downloads"],
+					? [
+							"Generación local de códigos QR en el navegador",
+							"Colores y tamaños personalizados",
+							"Patrones de cuadrados y puntos",
+							"Descargas en PNG y SVG",
+						]
+					: [
+							"Local browser-based QR code generation",
+							"Custom colors and sizes",
+							"Square and dot patterns",
+							"PNG and SVG downloads",
+						],
 		},
 	],
 };
@@ -74,12 +84,26 @@ const structuredData = {
 		<meta property="og:image:type" content="image/png" />
 		<meta property="og:image:width" content="1200" />
 		<meta property="og:image:height" content="630" />
-		<meta property="og:image:alt" content={locale === "es" ? "QRGenerator, generador gratuito de códigos QR personalizados" : "QRGenerator free custom QR code generator"} />
+		<meta
+			property="og:image:alt"
+			content={
+				locale === "es"
+					? "QRGenerator, generador gratuito de códigos QR personalizados"
+					: "QRGenerator free custom QR code generator"
+			}
+		/>
 		<meta name="twitter:card" content="summary_large_image" />
 		<meta name="twitter:title" content={t.meta.title} />
 		<meta name="twitter:description" content={socialDescription} />
 		<meta name="twitter:image" content={`${site}/qr-code-social-card.png`} />
-		<meta name="twitter:image:alt" content={locale === "es" ? "QRGenerator, generador gratuito de códigos QR personalizados" : "QRGenerator free custom QR code generator"} />
+		<meta
+			name="twitter:image:alt"
+			content={
+				locale === "es"
+					? "QRGenerator, generador gratuito de códigos QR personalizados"
+					: "QRGenerator free custom QR code generator"
+			}
+		/>
 		<script is:inline type="application/ld+json" set:html={JSON.stringify(structuredData)} />
 		<script is:inline>
 			(function () {
@@ -87,7 +111,9 @@ const structuredData = {
 				try {
 					savedMode = localStorage.getItem("darkMode");
 				} catch {}
-				const isDark = savedMode === "true" || (savedMode !== "false" && window.matchMedia("(prefers-color-scheme: dark)").matches);
+				const isDark =
+					savedMode === "true" ||
+					(savedMode !== "false" && window.matchMedia("(prefers-color-scheme: dark)").matches);
 				if (isDark) document.documentElement.classList.add("dark");
 			})();
 		</script>

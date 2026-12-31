@@ -13,7 +13,9 @@ const { locale, t } = Astro.props;
 ---
 
 <div class="site-shell">
-	<a href="#main-content" class="skip-link">{t.header.skipToContent}</a>
+	<a href="#main-content" class="skip-link">
+		{t.header.skipToContent}
+	</a>
 	<Header {locale} {t} />
 	<main id="main-content" tabindex="-1">
 		<QRGenerator {t} />
